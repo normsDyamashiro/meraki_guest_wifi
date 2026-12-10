@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boilerplate</title>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const base_grant_url = params.get('base_grant_url');
+        const user_continue_url = params.get('user_continue_url');
+    </script>
+</head>
+<body>
+    <h1>Guest Wifi!</h1>
+    <h1 id="baseGrantURL"></h1>
+    <h1 id="userContinueURL"></h1>
+    <button id="accept">Accept</button>
+
+    <script>
+        const accept_button = document.getElementById("accept");
+        const baseGrantURL = document.getElementById("baseGrantURL");
+        const userContinueURL = document.getElementById("userContinueURL");
+
+        baseGrantURL.innerHTML = "base_grant_url: " + base_grant_url;
+        userContinueURL.innerHTML = "user_continue_url: " + user_continue_url;
+        accept_button.onclick = () => {
+            window.location.href = base_grant_url + "?user_continue_url=" + user_continue_url;
+        }
+    </script>
+</body>
+</html>
