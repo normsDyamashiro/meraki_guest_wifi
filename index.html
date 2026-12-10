@@ -21,9 +21,11 @@
         const accept_button = document.getElementById("accept");
         const baseGrantURL = document.getElementById("baseGrantURL");
         const userContinueURL = document.getElementById("userContinueURL");
+        const acceptURL = base_grant_url + "?user_continue_url=" + user_continue_url;
 
-        baseGrantURL.innerHTML = "base_grant_url: " + base_grant_url;
-        userContinueURL.innerHTML = "user_continue_url: " + user_continue_url;
+        // baseGrantURL.innerHTML = "base_grant_url: " + base_grant_url;
+        // userContinueURL.innerHTML = "user_continue_url: " + user_continue_url;
+        userContinueURL.innerHTML = "acceptURL: " + acceptURL;
         accept_button.onclick = () => {
             window.location.href = base_grant_url + "?user_continue_url=" + user_continue_url;
         }
