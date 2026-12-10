@@ -13,19 +13,14 @@
 </head>
 <body>
     <h1>Guest Wifi!</h1>
-    <h1 id="baseGrantURL"></h1>
-    <h1 id="userContinueURL"></h1>
     <button id="accept">Accept</button>
 
     <script>
         const accept_button = document.getElementById("accept");
-        const baseGrantURL = document.getElementById("baseGrantURL");
-        const userContinueURL = document.getElementById("userContinueURL");
         const acceptURL = base_grant_url + "?user_continue_url=" + user_continue_url;
 
-        // baseGrantURL.innerHTML = "base_grant_url: " + base_grant_url;
-        // userContinueURL.innerHTML = "user_continue_url: " + user_continue_url;
-        userContinueURL.innerHTML = "acceptURL: " + acceptURL;
+        console.log("acceptURL: " + acceptURL);
+
         accept_button.onclick = () => {
             window.location.href = base_grant_url + "?user_continue_url=" + user_continue_url;
         }
